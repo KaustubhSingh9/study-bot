@@ -11,5 +11,5 @@ class GraphState(TypedDict):
     current_query: str      # Gets updated by rewrite_query
     docs: List[Document]
     generation: str
-    retry_count: int
+    retries: int
 

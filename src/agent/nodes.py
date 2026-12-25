@@ -29,7 +29,7 @@ def retrieve_node(state: GraphState) -> dict:
         }
         for item in raw_results
     ]
-    return {"docs": chunks, "query": query}
+    return {"docs": chunks, "current_query": query}
 
 
 def grade_node(state: GraphState) -> dict:
@@ -57,13 +57,13 @@ def rewrite_node(state: GraphState) -> dict:
                 content=(
                     "Rewrite this into a clearer search query for study notes. "
                     "Output only the rewritten query.\n"
-                    f"Query: {state['query']}"
+                    f"Query: {state['current_query']}"
                 )
             )
         ]
-    ).content.strip()
+    ).text.strip()
     return {
-        "query": rewritten or state["question"],
+        "current_query": rewritten or state["question"],
         "retries": state["retries"] + 1,
     }
 
